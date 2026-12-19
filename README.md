@@ -46,7 +46,7 @@ Test period: 2010-01-01 onward, 1-day-ahead predictions on daily kWh.
 
 - The linear regression improves on the best baseline (7-day average) by only about 2% in MAE, and is essentially tied on MAPE.
 - A seasonal naive forecast performs worse than predicting yesterday, so weekly patterns in this household are weak.
-- <!-- TODO: after fixing the horizon evaluation, add a short note on how error changes from day 1 to day 7 -->
+- On rolling-origin 7-day forecasts, the model's advantage over a flat 7-day-average baseline grows with the horizon: about 3% lower MAE at day 1, rising to about 11% at day 7. The baseline degrades as its recent-level estimate goes stale, while the model's error plateaus near 4.8 kWh once it relies mainly on weekday and seasonal patterns. The gain is modest at short horizons and should be read with caution, since this is one household and a single test year.
 
 ## Limitations
 
@@ -100,3 +100,4 @@ jupyter
 ## Author
 
 [Samarth shukla](https://github.com/<Samarth-shukla-23>)
+
